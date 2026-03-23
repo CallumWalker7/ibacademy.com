@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-base:    #070C18;
+  --bg-surface: #0C1426;
+  --bg-raised:  #101D35;
+  --border:     #1B2B45;
+  --border-dim: #132038;
+  --text-1:     #F0F4FF;
+  --text-2:     #8CA0BE;
+  --text-3:     #4E6585;
+  --accent:     #4B84FF;
+  --accent-dim: rgba(75,132,255,0.12);
+  --cyan:       #22D3EE;
+  --emerald:    #10B981;
+  --gold:       #F5C518;
+  --red:        #F43F5E;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-1);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  background: var(--bg-base);
+  color: var(--text-1);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+* { box-sizing: border-box; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1B2B45; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #253D60; }
+
+input[type="range"] { cursor: pointer; }
+
+/* Glow utility */
+.glow-blue {
+  box-shadow: 0 0 40px rgba(75,132,255,0.15);
 }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-5px); }
+}
+.animate-bounce { animation: bounce 1.2s infinite; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fade-in 0.4s ease both; }
